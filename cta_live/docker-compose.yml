@@ -1,0 +1,19 @@
+services:
+  lighter-cta:
+    build: .
+    container_name: lighter-cta-v12b
+    restart: unless-stopped
+    volumes:
+      - ./state:/app/state
+    environment:
+      - CTA_DRY_RUN=${CTA_DRY_RUN:-true}
+      - CONFIRM_LIVE_CTA=${CONFIRM_LIVE_CTA:-}
+      - LIGHTER_NETWORK=${LIGHTER_NETWORK:-mainnet}
+      - CTA_PAPER_EQUITY_USD=${CTA_PAPER_EQUITY_USD:-2500}
+      - LIGHTER_ACCOUNT_INDEX=${LIGHTER_ACCOUNT_INDEX:-}
+      - LIGHTER_API_KEY_INDEX=${LIGHTER_API_KEY_INDEX:-}
+      - LIGHTER_API_PRIVATE_KEY=${LIGHTER_API_PRIVATE_KEY:-}
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - HEALTHCHECK_URL=${HEALTHCHECK_URL:-}
